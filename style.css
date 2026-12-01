@@ -8,3 +8,105 @@
 @media(min-width:1000px) and (max-height:850px){.brand .compass-metal{--icon-size:66px}}
 @media(max-width:700px){.brand .compass-metal{--icon-size:54px}}
 @media(prefers-reduced-motion:reduce){.compass-metal::after{animation:none;opacity:0}}
+
+/* La nevicata è dietro l'app. Il riquadro di benvenuto ha il proprio cielo. */
+:root[data-winter] body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  isolation: isolate;
+}
+#snowPage, #snowHero {
+  display: block;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+}
+#snowPage { position: fixed; inset: 0; z-index: -1; }
+#snowHero { position: absolute; inset: 0; z-index: 1; }
+#snowPage[hidden], #snowHero[hidden] { display: none; }
+:root[data-winter] {
+  --bg: #e5eef3;
+  --topfade: rgba(229, 238, 243, .96);
+  --snow-color: #287293;
+  --sky-left: #f5fafb;
+  --sky-middle: #dfedf2;
+  --sky-right: #a4c6d6;
+  --far-ridge: #b7cfd9;
+  --near-ridge: #85abba;
+  --ridge-light: #edf6f6;
+  --pine: #497c84;
+  --pine-light: #cae0e1;
+  --moon: #fff3cc;
+  --winter-title: #183541;
+  --winter-copy: #3d5965;
+  --sky-line: #b1c7ce;
+}
+:root.dark[data-winter] {
+  --bg: #18262e;
+  --topfade: rgba(24, 38, 46, .96);
+  --snow-color: #f1fbff;
+  --sky-left: #1c303c;
+  --sky-middle: #234452;
+  --sky-right: #356170;
+  --far-ridge: #50727e;
+  --near-ridge: #385967;
+  --ridge-light: #94b5bd;
+  --pine: #183b43;
+  --pine-light: #9abcc2;
+  --moon: #ffebc1;
+  --winter-title: #f1f8f7;
+  --winter-copy: #d3e2e8;
+  --sky-line: #435d69;
+}
+:root[data-winter] header { position: relative; isolation: isolate; overflow: hidden; }
+:root[data-winter] .brand { position: relative; z-index: 2; }
+.winter-landscape { display: none; pointer-events: none; }
+:root[data-winter] header {
+  display: flex;
+  align-items: center;
+  min-height: 156px;
+  padding: clamp(18px, 2.45vw, 29px);
+  color: var(--winter-title);
+  background: linear-gradient(110deg, var(--sky-left) 6%, var(--sky-middle) 57%, var(--sky-right));
+  border-color: var(--sky-line);
+}
+
+:root[data-winter] header p { color: var(--winter-copy); }
+:root[data-winter] .winter-landscape {
+  display: block;
+  position: absolute;
+  inset: auto 0 0 auto;
+  height: 100%;
+  width: 49%;
+  z-index: 0;
+  mask-image: linear-gradient(90deg, transparent, black 32%);
+  -webkit-mask-image: linear-gradient(90deg, transparent, black 32%);
+}
+@media (max-width: 650px) {
+  :root[data-winter] header { min-height: 160px; }
+  
+}
+@media (max-width: 520px) {
+  :root[data-winter] header { min-height: 0; padding: 16px 16px 26px; }
+  
+  :root[data-winter] .winter-landscape {
+    width: 56%;
+    height: 82%;
+    opacity: .73;
+    mask-image: linear-gradient(90deg, transparent, black 75%);
+    -webkit-mask-image: linear-gradient(90deg, transparent, black 75%);
+  }
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  :root[data-winter] header { min-height: 85px; padding: 12px 15px; }
+}
+@media print {
+  #snowPage, #snowHero { display: none !important; }
+}
+
+:root[data-winter], :root[data-winter] body { background:var(--bg); }
+:root[data-winter] header .brand {color:var(--winter-title);}
+:root[data-winter] header .brand small {color:var(--winter-copy);}
+:root[data-winter] header .tools {position:relative;z-index:2;}
+:root[data-winter] header .tools button {color:var(--winter-title);}
+:root[data-winter] header .round {border-color:var(--sky-line)!important;background:var(--sky-left);}
