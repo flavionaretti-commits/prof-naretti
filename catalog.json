@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-15.1",
+  "version": "2026-12-03.1",
   "resources": [
     {
       "id": "aritmetica",
@@ -407,6 +407,17 @@
       ],
       "description": "Impara gli scacchi con lezioni guidate, sfide di tattica e logica e partite a due sulla stessa scacchiera.",
       "url": "https://flavionaretti-commits.github.io/scacchi/",
+      "type": "App"
+    },
+    {
+      "id": "atomo",
+      "title": "ATOMO!",
+      "section": "apps",
+      "also": [
+        "science"
+      ],
+      "description": "Costruisci atomi e ioni con protoni, neutroni ed elettroni, tra sfide guidate e laboratorio libero.",
+      "url": "https://flavionaretti-commits.github.io/atomo/",
       "type": "App"
     }
   ]
