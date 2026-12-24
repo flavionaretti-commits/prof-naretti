@@ -110,3 +110,20 @@
 :root[data-winter] header .tools {position:relative;z-index:2;}
 :root[data-winter] header .tools button {color:var(--winter-title);}
 :root[data-winter] header .round {border-color:var(--sky-line)!important;background:var(--sky-left);}
+
+/* Libri di testo: un banner con uno spazio per ogni classe. */
+.textbooks{margin-top:20px;padding:22px 24px;border:1px solid #b9d8ed;border-left:7px solid #3499e8;border-radius:18px;background:linear-gradient(105deg,#eaf5ff,#f3f8fc);color:var(--ink)}
+.textbooks h2{display:flex;align-items:center;gap:12px;margin:0 0 18px;font-size:1.55rem;font-weight:850;line-height:1.2}
+.textbooks h2>span{font-size:2rem}
+.textbookClasses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.textbookClass{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px;min-width:0;min-height:110px;padding:18px;border:1px solid var(--line);border-radius:13px;background:var(--paper)}
+.textbookClass h3{margin:0;font-size:1.05rem;font-weight:800;line-height:1.3}
+.textbookPending{display:inline-block;padding:5px 9px;border-radius:8px;background:#fff0d6;color:#825000;font-size:.75rem;font-weight:750;line-height:1.4}
+.textbookLink{border-color:#82bfe3;color:var(--ink);text-decoration:none;transition:transform .15s,box-shadow .15s}
+.textbookLink>span{color:var(--accent);font-size:.94rem;line-height:1.4}
+.textbookLink:hover{transform:translateY(-3px);box-shadow:0 8px 18px #16385313}
+.textbookLink:hover>span{text-decoration:underline}
+body.dark .textbooks{background:linear-gradient(105deg,#1b3149,#14273c);border-color:#384a5e;border-left-color:#3499e8}
+body.dark .textbookLink{border-color:#427ea2}
+body.dark .textbookPending{background:#46371d;color:#ffda8b}
+@media(max-width:700px){.textbooks{padding:18px 16px}.textbooks h2{font-size:1.25rem;margin-bottom:14px}.textbookClasses{grid-template-columns:1fr;gap:10px}.textbookClass{min-height:94px;padding:16px}}
